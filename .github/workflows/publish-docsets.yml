@@ -34,8 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow enable "${{ github.workflow }}"
-          gh workflow enable "Update Dash User Contributions"
+          gh workflow enable ".github/workflows/publish-docsets.yml"
+          gh workflow enable ".github/workflows/update-dash-user-contributions.yml"
 
       - name: Build Release assets
         id: build
