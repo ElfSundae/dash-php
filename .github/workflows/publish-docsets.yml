@@ -14,8 +14,16 @@ jobs:
 
     permissions:
       contents: write
+      actions: write
 
     steps:
+      - name: Keep scheduled workflows alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow enable "${{ github.workflow }}"
+          gh workflow enable "Update Dash User Contributions"
+
       - name: Install tools
         run: |
           sudo apt-get update
